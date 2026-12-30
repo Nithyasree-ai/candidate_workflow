@@ -1,0 +1,518 @@
+[
+  {
+    "row_index": 1,
+    "application_id": "APPLICATION-0001",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 2,
+    "application_id": "APPLICATION-0002",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 2",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 3,
+    "application_id": "APPLICATION-0003",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 4,
+    "application_id": "APPLICATION-0004",
+    "role": "requester",
+    "status": "closed",
+    "submitted_date": "Submitted Date 4",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 5,
+    "application_id": "APPLICATION-0005",
+    "role": "agent",
+    "status": "closed",
+    "submitted_date": "Submitted Date 5",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 6,
+    "application_id": "APPLICATION-0006",
+    "role": "requester",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 7,
+    "application_id": "APPLICATION-0007",
+    "role": "owner",
+    "status": "closed",
+    "submitted_date": "Submitted Date 2",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 8,
+    "application_id": "APPLICATION-0008",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 9,
+    "application_id": "APPLICATION-0009",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 10,
+    "application_id": "APPLICATION-0010",
+    "role": "requester",
+    "status": "closed",
+    "submitted_date": "Submitted Date 5",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 11,
+    "application_id": "APPLICATION-0011",
+    "role": "agent",
+    "status": "open",
+    "submitted_date": "Submitted Date 1",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 12,
+    "application_id": "APPLICATION-0012",
+    "role": "owner",
+    "status": "closed",
+    "submitted_date": "Submitted Date 2",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 13,
+    "application_id": "APPLICATION-0013",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 14,
+    "application_id": "APPLICATION-0014",
+    "role": "requester",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 15,
+    "application_id": "APPLICATION-0015",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 5",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 16,
+    "application_id": "APPLICATION-0016",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 1",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 17,
+    "application_id": "APPLICATION-0017",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 2",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 18,
+    "application_id": "APPLICATION-0018",
+    "role": "requester",
+    "status": "open",
+    "submitted_date": "Submitted Date 3",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 19,
+    "application_id": "APPLICATION-0019",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 20,
+    "application_id": "APPLICATION-0020",
+    "role": "requester",
+    "status": "open",
+    "submitted_date": "Submitted Date 5",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 21,
+    "application_id": "APPLICATION-0021",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 22,
+    "application_id": "APPLICATION-0022",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 2",
+    "reviewer_role": "recruiter",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 23,
+    "application_id": "APPLICATION-0023",
+    "role": "agent",
+    "status": "open",
+    "submitted_date": "Submitted Date 3",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  },
+  {
+    "row_index": 24,
+    "application_id": "APPLICATION-0024",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 4",
+    "reviewer_role": "viewer",
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "practice-data.csv (synthetic)"
+  }
+]

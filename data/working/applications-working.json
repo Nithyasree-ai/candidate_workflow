@@ -1,0 +1,1106 @@
+[
+  {
+    "application_id": "APPLICATION-0001",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0001",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0002",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 2",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0002",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0003",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0003",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0004",
+    "role": "requester",
+    "status": "closed",
+    "submitted_date": "Submitted Date 4",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0004",
+      "role": "requester",
+      "status": "closed",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [],
+      "agent": [],
+      "owner": [
+        "pending"
+      ],
+      "recruiter": [],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0005",
+    "role": "agent",
+    "status": "closed",
+    "submitted_date": "Submitted Date 5",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0005",
+      "role": "agent",
+      "status": "closed",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [],
+      "agent": [],
+      "owner": [
+        "pending"
+      ],
+      "recruiter": [],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0006",
+    "role": "requester",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0006",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0007",
+    "role": "owner",
+    "status": "closed",
+    "submitted_date": "Submitted Date 2",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0007",
+      "role": "owner",
+      "status": "closed",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [],
+      "agent": [],
+      "owner": [
+        "pending"
+      ],
+      "recruiter": [],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0008",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0008",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0009",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0009",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0010",
+    "role": "requester",
+    "status": "closed",
+    "submitted_date": "Submitted Date 5",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0010",
+      "role": "requester",
+      "status": "closed",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [],
+      "agent": [],
+      "owner": [
+        "pending"
+      ],
+      "recruiter": [],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0011",
+    "role": "agent",
+    "status": "open",
+    "submitted_date": "Submitted Date 1",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0011",
+      "role": "agent",
+      "status": "open",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0012",
+    "role": "owner",
+    "status": "closed",
+    "submitted_date": "Submitted Date 2",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0012",
+      "role": "owner",
+      "status": "closed",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "closed",
+    "is_terminal_state": true,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [],
+      "agent": [],
+      "owner": [
+        "pending"
+      ],
+      "recruiter": [],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0013",
+    "role": "owner",
+    "status": "pending",
+    "submitted_date": "Submitted Date 3",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0013",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0014",
+    "role": "requester",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0014",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "open",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0015",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 5",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0015",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0016",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 1",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0016",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0017",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 2",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0017",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0018",
+    "role": "requester",
+    "status": "open",
+    "submitted_date": "Submitted Date 3",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0018",
+      "role": "requester",
+      "status": "open",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0019",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 4",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0019",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0020",
+    "role": "requester",
+    "status": "open",
+    "submitted_date": "Submitted Date 5",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0020",
+      "role": "requester",
+      "status": "open",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "candidate",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0021",
+    "role": "agent",
+    "status": "pending",
+    "submitted_date": "Submitted Date 1",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0021",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "in_review",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [],
+      "owner": [
+        "open",
+        "closed"
+      ],
+      "recruiter": [
+        "open",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0022",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 2",
+    "submitted_date_iso": null,
+    "reviewer_role": "recruiter",
+    "original": {
+      "application_id": "APPLICATION-0022",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "recruiter",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": true,
+    "allowed_next_statuses_for_reviewer": [
+      "pending",
+      "closed"
+    ],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0023",
+    "role": "agent",
+    "status": "open",
+    "submitted_date": "Submitted Date 3",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0023",
+      "role": "agent",
+      "status": "open",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "coordinator",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  },
+  {
+    "application_id": "APPLICATION-0024",
+    "role": "owner",
+    "status": "open",
+    "submitted_date": "Submitted Date 4",
+    "submitted_date_iso": null,
+    "reviewer_role": "viewer",
+    "original": {
+      "application_id": "APPLICATION-0024",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "viewer"
+    },
+    "canonical_actor_role": "hiring_manager",
+    "canonical_reviewer_role": "viewer",
+    "canonical_status": "submitted",
+    "is_terminal_state": false,
+    "submitted_date_is_iso": false,
+    "reviewer_can_mutate": false,
+    "allowed_next_statuses_for_reviewer": [],
+    "allowed_next_by_role": {
+      "requester": [
+        "closed"
+      ],
+      "agent": [
+        "pending"
+      ],
+      "owner": [
+        "pending",
+        "closed"
+      ],
+      "recruiter": [
+        "pending",
+        "closed"
+      ],
+      "viewer": []
+    },
+    "data_quality_flags": [
+      "NON_ISO_SUBMITTED_DATE"
+    ],
+    "version": 1,
+    "dataset_source": "data/raw/mock-input.json (synthetic)",
+    "has_mutated": false,
+    "created_at": "2026-12-30T14:59:43.310Z",
+    "updated_at": "2026-12-30T14:59:43.310Z"
+  }
+]

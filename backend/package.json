@@ -1,0 +1,13 @@
+{
+  "name": "swynex-candidate-workflow-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency Node.js TypeScript backend using built-in node:http, node:sqlite, and node:test.",
+  "scripts": {
+    "seed": "node src/seed.ts",
+    "start": "node src/server.ts",
+    "test": "node --test tests/workflow.test.ts",
+    "validate": "node src/run-validation.ts"
+  }
+}

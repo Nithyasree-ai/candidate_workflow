@@ -1,0 +1,20 @@
+{
+  "name": "swynex-candidate-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Candidate Workflow & Schema application for Swynex Technologies Internship (Curriculum V2 / Task 01).",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm --prefix frontend install",
+    "seed": "node backend/src/seed.ts",
+    "dev:backend": "node backend/src/server.ts",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/src/seed.ts && node backend/src/server.ts",
+    "test": "node --test backend/tests/workflow.test.ts",
+    "validate": "node backend/src/run-validation.ts"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

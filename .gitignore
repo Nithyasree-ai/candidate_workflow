@@ -1,0 +1,62 @@
+# Environment variables, API keys & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*credentials*.json
+*secret*.json
+secrets/
+
+# Node.js / Frontend dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+.pnp.*
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build outputs
+dist/
+frontend/dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Local SQLite database & WAL/SHM runtime files (recreated via `npm run seed`)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+tmp/
+temp/
+
+# Note: keep validation evidence logs committed
+!validation/test-run-log.txt
+!validation/evidence/*.txt
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

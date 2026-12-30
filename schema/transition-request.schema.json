@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/transition-request.schema.json",
+  "title": "Application State Transition Request",
+  "description": "Payload schema for POST /api/applications/:application_id/transitions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "application_id",
+    "actor_role",
+    "target_status"
+  ],
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^APPLICATION-[0-9]{4,}$",
+      "description": "Target application identifier."
+    },
+    "actor_role": {
+      "type": "string",
+      "enum": ["requester", "agent", "owner", "recruiter", "viewer"],
+      "description": "Role of the caller attempting the state transition."
+    },
+    "target_status": {
+      "type": "string",
+      "enum": ["open", "pending", "closed"],
+      "description": "Desired destination workflow state."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Mandatory for TR-02, TR-03, TR-04, and TR-05. For requester closing an application, must equal 'withdrawn'."
+    },
+    "expected_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optional optimistic locking guard matching applications.version."
+    }
+  }
+}

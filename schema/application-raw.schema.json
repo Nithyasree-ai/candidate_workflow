@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/application-raw.schema.json",
+  "title": "Raw Practice Application Record",
+  "description": "Strict schema for the 5-field supplied input (practice-data.csv / mock-input.json). Preserves exact field names and types without silently rewriting placeholder values. Note: data-dictionary.csv documents submitted_date as ISO date/time; the workflow engine flags non-ISO placeholder strings rather than mutating them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "properties": {
+    "application_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^APPLICATION-[0-9]{4,}$",
+      "description": "Synthetic identifier preserved as text (e.g., APPLICATION-0001)."
+    },
+    "role": {
+      "type": "string",
+      "enum": ["owner", "agent", "requester"],
+      "description": "Initiator/workflow role from supplied practice data. Maps to hiring_manager (owner), coordinator (agent), candidate (requester)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "pending", "closed"],
+      "description": "Core application workflow status."
+    },
+    "submitted_date": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time",
+      "description": "Expected unit per data-dictionary.csv: ISO 8601 date/time. Practice data currently contains placeholder labels ('Submitted Date 1'..'Submitted Date 5'), which are preserved verbatim and flagged during validation."
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": ["recruiter", "viewer"],
+      "description": "Assigned reviewer access role. 'recruiter' may mutate workflow state; 'viewer' is strictly read-only."
+    }
+  }
+}

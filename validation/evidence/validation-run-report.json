@@ -1,0 +1,279 @@
+{
+  "run_id": "VAL-2026-12-30T15-17-30-077Z",
+  "executed_at": "2026-12-30T15:17:30.077Z",
+  "dataset_classification": "synthetic-practice-data",
+  "source_input": "data/raw/mock-input.json",
+  "total_cases": 8,
+  "passed": 8,
+  "failed": 0,
+  "all_passed": true,
+  "data_quality_summary": {
+    "raw_record_count": 24,
+    "non_iso_submitted_date_count": 24,
+    "duplicate_application_ids": 0,
+    "practice_csv_bytes": 1438,
+    "practice_csv_status": "populated (1438 bytes)"
+  },
+  "results": [
+    {
+      "test_id": "T01",
+      "test_case": "Normal input",
+      "category": "normal",
+      "description": "Recruiter transitions APPLICATION-0011 (from mock-input.json) from open to pending via TR-01.",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0011",
+          "role": "agent",
+          "status": "open",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "recruiter",
+        "target_status": "pending",
+        "reason": "Initial screening started"
+      },
+      "expected": "ALLOWED (200): status transitions open -> pending via TR-01; audit_event=application.review_started",
+      "observed": "ALLOWED (200): open -> pending via TR-01; audit_event=application.review_started",
+      "pass_fail": "PASS",
+      "http_status": 200,
+      "error_code": null,
+      "evidence": "validation/evidence/validation-run-report.json#T01 | JSON={\"allowed\":true,\"http_status\":200,\"transition_id\":\"TR-01\",\"action\":\"start_review\",\"previous_status\":\"open\",\"current_status\":\"pending\",\"actor_role\":\"recruiter\",\"reason\":\"Initial screening started\",\"audit_event\":\"application.review_started\"}",
+      "raw_response": {
+        "allowed": true,
+        "http_status": 200,
+        "transition_id": "TR-01",
+        "action": "start_review",
+        "previous_status": "open",
+        "current_status": "pending",
+        "actor_role": "recruiter",
+        "reason": "Initial screening started",
+        "audit_event": "application.review_started"
+      }
+    },
+    {
+      "test_id": "T02",
+      "test_case": "Missing or empty input",
+      "category": "missing_empty",
+      "description": "Synthetic payload has empty application_id and null submitted_date; engine must reject strictly without imputing defaults.",
+      "input_summary": {
+        "record": {
+          "application_id": "",
+          "role": "requester",
+          "status": "open",
+          "submitted_date": null,
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "recruiter",
+        "target_status": "pending"
+      },
+      "expected": "REJECTED (400): MISSING_REQUIRED_FIELD for application_id and submitted_date; no silent defaults filled",
+      "observed": "REJECTED (400): MISSING_REQUIRED_FIELD fields=[application_id, submitted_date]; no silent mutation",
+      "pass_fail": "PASS",
+      "http_status": 400,
+      "error_code": "MISSING_REQUIRED_FIELD",
+      "evidence": "validation/evidence/validation-run-report.json#T02 | JSON={\"allowed\":false,\"http_status\":400,\"error_code\":\"MISSING_REQUIRED_FIELD\",\"current_status\":\"open\",\"issues\":[{\"code\":\"MISSING_REQUIRED_FIELD\",\"field\":\"application_id\",\"detail\":\"Field 'application_id' is required and cannot be null, missing, or empty.\"},{\"code\":\"MISSING_REQUIRED_FIELD\",\"field\":\"submitted_date\",\"detail\":\"Field 'submitted_date' is required and cannot be null, missing, or empty.\"}],\"detail\":\"Field 'application_id' is required and cannot be null, missing, or empty. Field 'submitted_date' is required and cannot be null, missing, or empty.\"}",
+      "raw_response": {
+        "allowed": false,
+        "http_status": 400,
+        "error_code": "MISSING_REQUIRED_FIELD",
+        "current_status": "open",
+        "issues": [
+          {
+            "code": "MISSING_REQUIRED_FIELD",
+            "field": "application_id",
+            "detail": "Field 'application_id' is required and cannot be null, missing, or empty."
+          },
+          {
+            "code": "MISSING_REQUIRED_FIELD",
+            "field": "submitted_date",
+            "detail": "Field 'submitted_date' is required and cannot be null, missing, or empty."
+          }
+        ],
+        "detail": "Field 'application_id' is required and cannot be null, missing, or empty. Field 'submitted_date' is required and cannot be null, missing, or empty."
+      }
+    },
+    {
+      "test_id": "T03",
+      "test_case": "Constraint violation",
+      "category": "constraint_violation",
+      "description": "Read-only viewer role attempts open -> pending on APPLICATION-0023 (mock-input.json); violates RBAC constraint.",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0023",
+          "role": "agent",
+          "status": "open",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "viewer"
+        },
+        "actor_role": "viewer",
+        "target_status": "pending",
+        "reason": "Unauthorized viewer attempt"
+      },
+      "expected": "REJECTED (403): VIEWER_READ_ONLY; status remains open",
+      "observed": "REJECTED (403): VIEWER_READ_ONLY; status remains open",
+      "pass_fail": "PASS",
+      "http_status": 403,
+      "error_code": "VIEWER_READ_ONLY",
+      "evidence": "validation/evidence/validation-run-report.json#T03 | JSON={\"allowed\":false,\"http_status\":403,\"error_code\":\"VIEWER_READ_ONLY\",\"current_status\":\"open\",\"detail\":\"Role 'viewer' is read-only and cannot perform state transitions.\"}",
+      "raw_response": {
+        "allowed": false,
+        "http_status": 403,
+        "error_code": "VIEWER_READ_ONLY",
+        "current_status": "open",
+        "detail": "Role 'viewer' is read-only and cannot perform state transitions."
+      }
+    },
+    {
+      "test_id": "T04",
+      "test_case": "Invalid transition from closed",
+      "category": "constraint_violation",
+      "description": "Recruiter attempts closed -> open directly on APPLICATION-0004 (disallowed).",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0004",
+          "role": "requester",
+          "status": "closed",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "recruiter",
+        "target_status": "open",
+        "reason": "Shortcut reopen"
+      },
+      "expected": "REJECTED (409): INVALID_TRANSITION; status remains closed",
+      "observed": "REJECTED (409): INVALID_TRANSITION; status remains closed",
+      "pass_fail": "PASS",
+      "http_status": 409,
+      "error_code": "INVALID_TRANSITION",
+      "evidence": "validation/evidence/validation-run-report.json#T04 | JSON={\"allowed\":false,\"http_status\":409,\"error_code\":\"INVALID_TRANSITION\",\"current_status\":\"closed\",\"detail\":\"Transition 'closed' -> 'open' is not allowed from 'closed'.\"}",
+      "raw_response": {
+        "allowed": false,
+        "http_status": 409,
+        "error_code": "INVALID_TRANSITION",
+        "current_status": "closed",
+        "detail": "Transition 'closed' -> 'open' is not allowed from 'closed'."
+      }
+    },
+    {
+      "test_id": "T05",
+      "test_case": "Authorized owner reopen",
+      "category": "normal",
+      "description": "Owner reopens APPLICATION-0007 (closed -> pending) with audit reason.",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0007",
+          "role": "owner",
+          "status": "closed",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "owner",
+        "target_status": "pending",
+        "reason": "Candidate reconsideration approved"
+      },
+      "expected": "ALLOWED (200): closed -> pending via TR-05; audit_event=application.reopened",
+      "observed": "ALLOWED (200): closed -> pending via TR-05; audit_event=application.reopened",
+      "pass_fail": "PASS",
+      "http_status": 200,
+      "error_code": null,
+      "evidence": "validation/evidence/validation-run-report.json#T05 | JSON={\"allowed\":true,\"http_status\":200,\"transition_id\":\"TR-05\",\"action\":\"reopen_application\",\"previous_status\":\"closed\",\"current_status\":\"pending\",\"actor_role\":\"owner\",\"reason\":\"Candidate reconsideration approved\",\"audit_event\":\"application.reopened\"}",
+      "raw_response": {
+        "allowed": true,
+        "http_status": 200,
+        "transition_id": "TR-05",
+        "action": "reopen_application",
+        "previous_status": "closed",
+        "current_status": "pending",
+        "actor_role": "owner",
+        "reason": "Candidate reconsideration approved",
+        "audit_event": "application.reopened"
+      }
+    },
+    {
+      "test_id": "T06",
+      "test_case": "Unauthorized recruiter reopen",
+      "category": "constraint_violation",
+      "description": "Recruiter attempts closed -> pending on APPLICATION-0007 (owner only).",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0007",
+          "role": "owner",
+          "status": "closed",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "recruiter",
+        "target_status": "pending",
+        "reason": "Attempting reopen"
+      },
+      "expected": "REJECTED (403): ROLE_NOT_AUTHORIZED; status remains closed",
+      "observed": "REJECTED (403): ROLE_NOT_AUTHORIZED; status remains closed",
+      "pass_fail": "PASS",
+      "http_status": 403,
+      "error_code": "ROLE_NOT_AUTHORIZED",
+      "evidence": "validation/evidence/validation-run-report.json#T06 | JSON={\"allowed\":false,\"http_status\":403,\"error_code\":\"ROLE_NOT_AUTHORIZED\",\"current_status\":\"closed\",\"detail\":\"Role 'recruiter' is not authorized for TR-05 (closed -> pending). Allowed roles: owner.\"}",
+      "raw_response": {
+        "allowed": false,
+        "http_status": 403,
+        "error_code": "ROLE_NOT_AUTHORIZED",
+        "current_status": "closed",
+        "detail": "Role 'recruiter' is not authorized for TR-05 (closed -> pending). Allowed roles: owner."
+      }
+    },
+    {
+      "test_id": "T07",
+      "test_case": "Candidate withdrawal reason guard",
+      "category": "edge_case",
+      "description": "Requester (candidate) attempts open -> closed with reason 'hired' instead of 'withdrawn'.",
+      "input_summary": {
+        "record": {
+          "application_id": "APPLICATION-0018",
+          "role": "requester",
+          "status": "open",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "recruiter"
+        },
+        "actor_role": "requester",
+        "target_status": "closed",
+        "reason": "hired"
+      },
+      "expected": "REJECTED (400): INVALID_REASON_FOR_ROLE; requester limited to 'withdrawn'",
+      "observed": "REJECTED (400): INVALID_REASON_FOR_ROLE; Reason 'hired' is not permitted for role 'requester'. Allowed: withdrawn.",
+      "pass_fail": "PASS",
+      "http_status": 400,
+      "error_code": "INVALID_REASON_FOR_ROLE",
+      "evidence": "validation/evidence/validation-run-report.json#T07 | JSON={\"allowed\":false,\"http_status\":400,\"error_code\":\"INVALID_REASON_FOR_ROLE\",\"current_status\":\"open\",\"detail\":\"Reason 'hired' is not permitted for role 'requester'. Allowed: withdrawn.\"}",
+      "raw_response": {
+        "allowed": false,
+        "http_status": 400,
+        "error_code": "INVALID_REASON_FOR_ROLE",
+        "current_status": "open",
+        "detail": "Reason 'hired' is not permitted for role 'requester'. Allowed: withdrawn."
+      }
+    },
+    {
+      "test_id": "T08",
+      "test_case": "Non-ISO placeholder date flagged",
+      "category": "edge_case",
+      "description": "mock-input.json record APPLICATION-0001 with 'Submitted Date 1' is preserved verbatim and flagged NON_ISO_SUBMITTED_DATE.",
+      "input_summary": {
+        "application_id": "APPLICATION-0001",
+        "submitted_date": "Submitted Date 1"
+      },
+      "expected": "isoDateValid=false and dataQualityFlags contains NON_ISO_SUBMITTED_DATE (value unchanged)",
+      "observed": "isoDateValid=false; flags=[NON_ISO_SUBMITTED_DATE]; raw_preserved=\"Submitted Date 1\"",
+      "pass_fail": "PASS",
+      "http_status": 200,
+      "error_code": null,
+      "evidence": "validation/evidence/validation-run-report.json#T08 | JSON={\"valid\":true,\"isoDateValid\":false,\"dataQualityFlags\":[\"NON_ISO_SUBMITTED_DATE\"],\"preserved_submitted_date\":\"Submitted Date 1\"}",
+      "raw_response": {
+        "valid": true,
+        "isoDateValid": false,
+        "dataQualityFlags": [
+          "NON_ISO_SUBMITTED_DATE"
+        ],
+        "preserved_submitted_date": "Submitted Date 1"
+      }
+    }
+  ]
+}

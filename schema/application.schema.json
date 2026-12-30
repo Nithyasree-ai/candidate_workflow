@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/application.schema.json",
+  "title": "Enriched Candidate Workflow Record",
+  "description": "Working output schema combining verbatim original fields from practice-data.csv with non-destructive workflow metadata and data-quality flags.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "row_index",
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role",
+    "canonical_actor_role",
+    "canonical_reviewer_role",
+    "canonical_status",
+    "is_terminal_state",
+    "submitted_date_is_iso",
+    "reviewer_can_mutate",
+    "allowed_next_statuses_for_reviewer",
+    "data_quality_flags",
+    "version",
+    "dataset_source"
+  ],
+  "properties": {
+    "row_index": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1-based row position in practice-data.csv (excluding header)."
+    },
+    "application_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^APPLICATION-[0-9]{4,}$",
+      "description": "Original synthetic identifier preserved verbatim as text."
+    },
+    "role": {
+      "type": "string",
+      "enum": ["owner", "agent", "requester"],
+      "description": "Original role value preserved verbatim."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "pending", "closed"],
+      "description": "Original status value preserved verbatim."
+    },
+    "submitted_date": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Original submitted_date preserved verbatim (not silently rewritten)."
+    },
+    "reviewer_role": {
+      "type": "string",
+      "enum": ["recruiter", "viewer"],
+      "description": "Original reviewer_role preserved verbatim."
+    },
+    "canonical_actor_role": {
+      "type": "string",
+      "enum": ["hiring_manager", "coordinator", "candidate"],
+      "description": "Mapped recruitment domain role corresponding to 'role'."
+    },
+    "canonical_reviewer_role": {
+      "type": "string",
+      "enum": ["recruiter", "viewer"],
+      "description": "Mapped recruitment domain role corresponding to 'reviewer_role'."
+    },
+    "canonical_status": {
+      "type": "string",
+      "enum": ["submitted", "in_review", "closed"],
+      "description": "Canonical stage label for 'status'."
+    },
+    "is_terminal_state": {
+      "type": "boolean",
+      "description": "True when status is 'closed'."
+    },
+    "submitted_date_is_iso": {
+      "type": "boolean",
+      "description": "True only if submitted_date parses as a valid ISO 8601 date or date-time."
+    },
+    "reviewer_can_mutate": {
+      "type": "boolean",
+      "description": "True when reviewer_role is authorized to mutate at least one workflow state (false for viewer)."
+    },
+    "allowed_next_statuses_for_reviewer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["open", "pending", "closed"]
+      },
+      "description": "Next statuses the assigned reviewer_role is permitted to transition to from the current status."
+    },
+    "data_quality_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Non-destructive flags recorded without altering source values (e.g., NON_ISO_SUBMITTED_DATE)."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Optimistic concurrency version counter initialized at 1."
+    },
+    "dataset_source": {
+      "type": "string",
+      "const": "practice-data.csv (synthetic)",
+      "description": "Lineage label identifying the synthetic input source."
+    }
+  }
+}

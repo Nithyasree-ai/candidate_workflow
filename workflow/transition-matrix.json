@@ -1,0 +1,168 @@
+{
+  "workflow_name": "candidate-application-workflow",
+  "version": "1.0.0",
+  "dataset_classification": "synthetic-practice-data",
+  "notes": "Core statuses and roles match practice-data.csv verbatim. Extended portal states (draft, interviewing, offer) are documented in workflow/candidate-workflow.md for production expansion.",
+  "states": {
+    "open": {
+      "label": "Open (Submitted)",
+      "canonical_stage": "submitted",
+      "description": "Application received and awaiting initial triage or screening assignment.",
+      "is_initial": true,
+      "is_terminal": false,
+      "source_scope": "practice-data"
+    },
+    "pending": {
+      "label": "Pending (In Review)",
+      "canonical_stage": "in_review",
+      "description": "Application is actively being reviewed, screened, or awaiting interview/candidate response.",
+      "is_initial": false,
+      "is_terminal": false,
+      "source_scope": "practice-data"
+    },
+    "closed": {
+      "label": "Closed (Terminal)",
+      "canonical_stage": "closed",
+      "description": "Application concluded (hired, rejected, or withdrawn). Locked except for explicit owner reopen.",
+      "is_initial": false,
+      "is_terminal": true,
+      "source_scope": "practice-data"
+    }
+  },
+  "extended_portal_states": [
+    {
+      "status": "draft",
+      "parent_core_status": null,
+      "description": "Candidate prepares application before submitting into open."
+    },
+    {
+      "status": "interviewing",
+      "parent_core_status": "pending",
+      "description": "Active interview loop within the pending review phase."
+    },
+    {
+      "status": "offer",
+      "parent_core_status": "pending",
+      "description": "Offer extended and awaiting candidate decision before closed."
+    }
+  ],
+  "roles": {
+    "requester": {
+      "field_source": "role",
+      "canonical_role": "candidate",
+      "description": "Applicant submitting and tracking their own application; may withdraw active applications.",
+      "can_mutate": true
+    },
+    "agent": {
+      "field_source": "role",
+      "canonical_role": "coordinator",
+      "description": "Recruiting coordinator / sourcer performing intake triage.",
+      "can_mutate": true
+    },
+    "owner": {
+      "field_source": "role",
+      "canonical_role": "hiring_manager",
+      "description": "Hiring manager / workflow owner with decision and exceptional reopen privileges.",
+      "can_mutate": true
+    },
+    "recruiter": {
+      "field_source": "reviewer_role",
+      "canonical_role": "recruiter",
+      "description": "Primary reviewer moving applications through screening, review, and closure.",
+      "can_mutate": true
+    },
+    "viewer": {
+      "field_source": "reviewer_role",
+      "canonical_role": "viewer",
+      "description": "Read-only observer stakeholder. Prohibited from performing any status transition.",
+      "can_mutate": false
+    }
+  },
+  "transitions": [
+    {
+      "id": "TR-01",
+      "from_status": "open",
+      "to_status": "pending",
+      "action": "start_review",
+      "allowed_actor_roles": ["recruiter", "agent", "owner"],
+      "requires_reason": false,
+      "guards": [
+        "Actor role must be in allowed_actor_roles (viewer is denied).",
+        "Application record must have a non-empty application_id."
+      ],
+      "audit_event": "application.review_started"
+    },
+    {
+      "id": "TR-02",
+      "from_status": "open",
+      "to_status": "closed",
+      "action": "close_from_open",
+      "allowed_actor_roles": ["recruiter", "owner", "requester"],
+      "requires_reason": true,
+      "allowed_reasons_by_role": {
+        "requester": ["withdrawn"],
+        "recruiter": ["rejected", "duplicate", "position_filled"],
+        "owner": ["rejected", "duplicate", "position_filled", "cancelled"]
+      },
+      "guards": [
+        "Non-empty reason required.",
+        "If actor is requester, reason must be 'withdrawn'."
+      ],
+      "audit_event": "application.closed"
+    },
+    {
+      "id": "TR-03",
+      "from_status": "pending",
+      "to_status": "open",
+      "action": "return_to_intake",
+      "allowed_actor_roles": ["recruiter", "owner"],
+      "requires_reason": true,
+      "guards": [
+        "Non-empty reason required (e.g., needs_more_info, reassigned_intake)."
+      ],
+      "audit_event": "application.returned_to_open"
+    },
+    {
+      "id": "TR-04",
+      "from_status": "pending",
+      "to_status": "closed",
+      "action": "finalize_review",
+      "allowed_actor_roles": ["recruiter", "owner", "requester"],
+      "requires_reason": true,
+      "allowed_reasons_by_role": {
+        "requester": ["withdrawn"],
+        "recruiter": ["hired", "rejected", "withdrawn_by_candidate", "position_filled"],
+        "owner": ["hired", "rejected", "withdrawn_by_candidate", "position_filled", "cancelled"]
+      },
+      "guards": [
+        "Non-empty reason required.",
+        "If actor is requester, reason must be 'withdrawn'."
+      ],
+      "audit_event": "application.closed"
+    },
+    {
+      "id": "TR-05",
+      "from_status": "closed",
+      "to_status": "pending",
+      "action": "reopen_application",
+      "allowed_actor_roles": ["owner"],
+      "requires_reason": true,
+      "guards": [
+        "Only owner (hiring_manager) may reopen a closed application.",
+        "Non-empty reason required for audit trail."
+      ],
+      "audit_event": "application.reopened"
+    }
+  ],
+  "error_codes": {
+    "MISSING_REQUIRED_FIELD": { "http_status": 400, "message": "Required field is missing or empty." },
+    "INVALID_STATUS": { "http_status": 400, "message": "Status value is not in the allowed workflow states." },
+    "INVALID_ROLE": { "http_status": 400, "message": "Actor role is not recognized by the workflow policy." },
+    "MISSING_REASON": { "http_status": 400, "message": "A non-empty transition reason is required for this transition." },
+    "INVALID_REASON_FOR_ROLE": { "http_status": 400, "message": "Provided reason is not permitted for the actor role." },
+    "VIEWER_READ_ONLY": { "http_status": 403, "message": "Viewer role has read-only permissions and cannot mutate state." },
+    "ROLE_NOT_AUTHORIZED": { "http_status": 403, "message": "Actor role is not permitted to perform this state transition." },
+    "NO_OP_TRANSITION": { "http_status": 409, "message": "Target status equals current status." },
+    "INVALID_TRANSITION": { "http_status": 409, "message": "State transition is not allowed from the current status." }
+  }
+}

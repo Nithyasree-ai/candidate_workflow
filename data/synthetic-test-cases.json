@@ -1,0 +1,142 @@
+{
+  "dataset_classification": "synthetic-test-data",
+  "description": "Clearly labeled synthetic validation test cases covering T01-T03 from validation-template.csv plus additional RBAC and state-machine edge cases.",
+  "cases": [
+    {
+      "test_id": "T01",
+      "test_case": "Normal input",
+      "kind": "transition",
+      "description": "Authorized recruiter transitions APPLICATION-0011 from open to pending (TR-01).",
+      "record": {
+        "application_id": "APPLICATION-0011",
+        "role": "agent",
+        "status": "open",
+        "submitted_date": "Submitted Date 1",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "recruiter",
+      "target_status": "pending",
+      "reason": "Screening initiated",
+      "expected": "ALLOWED (200): status transitions open -> pending via TR-01; audit_event=application.review_started"
+    },
+    {
+      "test_id": "T02",
+      "test_case": "Missing or empty input",
+      "kind": "record_and_transition",
+      "description": "Synthetic record missing submitted_date and empty application_id; transition is rejected with MISSING_REQUIRED_FIELD without silently filling defaults.",
+      "record": {
+        "application_id": "",
+        "role": "requester",
+        "status": "open",
+        "submitted_date": "",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "recruiter",
+      "target_status": "pending",
+      "reason": null,
+      "expected": "REJECTED (400): MISSING_REQUIRED_FIELD for empty application_id and submitted_date; no silent mutation"
+    },
+    {
+      "test_id": "T03",
+      "test_case": "Constraint violation",
+      "kind": "transition",
+      "description": "Read-only viewer attempts to transition APPLICATION-0023 from open to pending (violates RBAC constraint).",
+      "record": {
+        "application_id": "APPLICATION-0023",
+        "role": "agent",
+        "status": "open",
+        "submitted_date": "Submitted Date 3",
+        "reviewer_role": "viewer"
+      },
+      "actor_role": "viewer",
+      "target_status": "pending",
+      "reason": "Attempted mutation by read-only role",
+      "expected": "REJECTED (403): VIEWER_READ_ONLY; status remains open"
+    },
+    {
+      "test_id": "T04",
+      "test_case": "Invalid transition from closed",
+      "kind": "transition",
+      "description": "Recruiter attempts closed -> open directly on APPLICATION-0004 (not allowed by transition matrix).",
+      "record": {
+        "application_id": "APPLICATION-0004",
+        "role": "requester",
+        "status": "closed",
+        "submitted_date": "Submitted Date 4",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "recruiter",
+      "target_status": "open",
+      "reason": "Reopen shortcut attempt",
+      "expected": "REJECTED (409): INVALID_TRANSITION; status remains closed"
+    },
+    {
+      "test_id": "T05",
+      "test_case": "Authorized owner reopen",
+      "kind": "transition",
+      "description": "Owner reopens APPLICATION-0007 from closed -> pending with explicit audit reason (TR-05).",
+      "record": {
+        "application_id": "APPLICATION-0007",
+        "role": "owner",
+        "status": "closed",
+        "submitted_date": "Submitted Date 2",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "owner",
+      "target_status": "pending",
+      "reason": "Candidate reconsideration approved",
+      "expected": "ALLOWED (200): status transitions closed -> pending via TR-05; audit_event=application.reopened"
+    },
+    {
+      "test_id": "T06",
+      "test_case": "Unauthorized recruiter reopen",
+      "kind": "transition",
+      "description": "Recruiter attempts closed -> pending on APPLICATION-0007 (only owner may reopen).",
+      "record": {
+        "application_id": "APPLICATION-0007",
+        "role": "owner",
+        "status": "closed",
+        "submitted_date": "Submitted Date 2",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "recruiter",
+      "target_status": "pending",
+      "reason": "Trying to reopen",
+      "expected": "REJECTED (403): ROLE_NOT_AUTHORIZED; status remains closed"
+    },
+    {
+      "test_id": "T07",
+      "test_case": "Invalid reason for candidate withdrawal",
+      "kind": "transition",
+      "description": "Requester (candidate) attempts open -> closed with reason 'hired' instead of 'withdrawn' on APPLICATION-0018.",
+      "record": {
+        "application_id": "APPLICATION-0018",
+        "role": "requester",
+        "status": "open",
+        "submitted_date": "Submitted Date 3",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "requester",
+      "target_status": "closed",
+      "reason": "hired",
+      "expected": "REJECTED (400): INVALID_REASON_FOR_ROLE; requester may only use 'withdrawn'"
+    },
+    {
+      "test_id": "T08",
+      "test_case": "Missing required closure reason",
+      "kind": "transition",
+      "description": "Recruiter attempts pending -> closed on APPLICATION-0001 with blank reason.",
+      "record": {
+        "application_id": "APPLICATION-0001",
+        "role": "owner",
+        "status": "pending",
+        "submitted_date": "Submitted Date 1",
+        "reviewer_role": "recruiter"
+      },
+      "actor_role": "recruiter",
+      "target_status": "closed",
+      "reason": "   ",
+      "expected": "REJECTED (400): MISSING_REASON; status remains pending"
+    }
+  ]
+}
